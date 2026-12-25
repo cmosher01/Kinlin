@@ -31,7 +31,7 @@ public final class Fonts {
         throw new UnsupportedOperationException();
     }
 
-    private static final GraphicsEnvironment ENV = GraphicsEnvironment.getLocalGraphicsEnvironment();
+    private static final @NonNull GraphicsEnvironment ENV = GraphicsEnvironment.getLocalGraphicsEnvironment();
 
     public static void dumpFamilies() {
         val families = List.of(ENV.getAvailableFontFamilyNames());
@@ -40,9 +40,15 @@ public final class Fonts {
         }
     }
 
-    public static Font loadFromResource(final @NonNull Path font) throws IOException, FontFormatException {
+    public static @NonNull Font loadFromResource(final @NonNull Path font) throws IOException, FontFormatException {
         try (val in = Fonts.class.getResourceAsStream(font.toString())) {
             return Font.createFont(Font.TRUETYPE_FONT, Objects.requireNonNull(in));
+        }
+    }
+
+    public static byte[] loadRawBytes(final @NonNull Path font) throws IOException {
+        try (val in = Fonts.class.getResourceAsStream(font.toString())) {
+            return Objects.requireNonNull(in).readAllBytes();
         }
     }
 
@@ -50,13 +56,13 @@ public final class Fonts {
         ENV.registerFont(font);
     }
 
-    public static String register(final @NonNull Path font) throws IOException, FontFormatException {
+    public static @NonNull String register(final @NonNull Path font) throws IOException, FontFormatException {
         val f = loadFromResource(font);
         register(f);
         return f.getFamily();
     }
 
-    public static String registerOrFallback(final @NonNull Path font) {
+    public static @NonNull String registerOrFallback(final @NonNull Path font) {
         try {
             return register(font);
         } catch (final Exception e) {

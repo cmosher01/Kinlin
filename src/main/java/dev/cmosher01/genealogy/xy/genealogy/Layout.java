@@ -37,6 +37,10 @@ import java.util.stream.*;
 @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
 @Slf4j
 public class Layout {
+    public static final @NonNull Point POINT_RANDOM = new Point(new Coord(73D), new Coord(37D));
+
+
+
     private static final double MAX_LEVEL = 5000.0D;
     private static final @NonNull MoveTerm MAX_WIDTH = new MoveTerm(54D); // TODO calculate max width?
     private static final double GEN_HEIGHT = 108D;
@@ -495,7 +499,7 @@ public class Layout {
             cleanUnplaced(); // PARTIAL LAYOUT
         }
 
-        fillMissingLayoutCoordinates(new Point(new Coord(73D), new Coord(37D)));
+        fillMissingLayoutCoordinates(POINT_RANDOM);
     }
     ////////////////////////////////////////////////////////
 

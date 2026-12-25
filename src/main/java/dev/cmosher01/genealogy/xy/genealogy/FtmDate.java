@@ -129,10 +129,6 @@ public class FtmDate implements Comparable<@NonNull FtmDate> {
         return this.earliest.compareTo(that.earliest);
     }
 
-    public boolean isRecent() {
-        return this.latest.isRecent() || this.earliest.isRecent();
-    }
-
     public boolean unknown() {
         return this.earliest.unknown() && this.latest.unknown();
     }
@@ -211,13 +207,6 @@ public class FtmDate implements Comparable<@NonNull FtmDate> {
         @Override
         public int hashCode() {
             return Objects.hash(this.flags, this.unknown, this.d);
-        }
-
-        // TODO parameterize years for recency?
-        // TODO implement privatization based on database columns in tables:
-        // Person, Relationship, ChildRelationship, Fact, Note, MediaLink, MediaFile
-        public boolean isRecent() {
-            return  !this.unknown && LocalDate.now().minusYears(110).isBefore(this.ld);
         }
     }
 }

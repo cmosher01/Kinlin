@@ -17,15 +17,24 @@
 
 package dev.cmosher01.genealogy.xy.genealogy;
 
+import com.itextpdf.kernel.geom.PageSize;
+import com.itextpdf.kernel.pdf.*;
+import com.itextpdf.kernel.pdf.canvas.PdfCanvas;
+import com.itextpdf.kernel.pdf.xobject.PdfFormXObject;
 import dev.cmosher01.genealogy.xy.*;
 import dev.cmosher01.geom.*;
+import dev.cmosher01.pdf.FontPalette;
 import lombok.*;
+import lombok.extern.slf4j.Slf4j;
 
 import javax.swing.*;
 import java.awt.geom.Point2D;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.*;
 
 @SuppressWarnings({"OptionalUsedAsFieldOrParameterType", "OptionalIsPresent"})
+@Slf4j
 public class ChartCommandController {
     private final @NonNull DocumentModel model;
     private final @NonNull ZoomPanModel zp;
@@ -204,7 +213,21 @@ public class ChartCommandController {
 
 
     public void exportPdf() {
-        // TODO
+        // todo ask these in a dialog
+        val path = Path.of("tiled-output3.pdf");
+        val paper = PageSize.LETTER.rotate();
+        final float scale = 1.0F;
+        final float margin = 36F;
+        final float overlap = 12F;
+
+        val palette = new FontPalette(7.0F);
+
+        try {
+            IoPdf.export(this.model, paper, scale, margin, overlap, palette, path);
+        } catch (final Exception e) {
+            log.error("Error trying to export to PDF file.", e);
+            // todo notify user
+        }
     }
 
     public void exportMod() {

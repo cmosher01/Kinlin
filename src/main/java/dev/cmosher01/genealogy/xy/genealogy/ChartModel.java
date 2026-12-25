@@ -28,7 +28,7 @@ import java.util.*;
 
 @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
 public class ChartModel {
-    private static final @NonNull Outset BOUNDS_OUTSET = new Outset(new GrowTerm(100D)); // TODO
+    private static final @NonNull Outset BOUNDS_OUTSET = new Outset(new GrowTerm(100D));
 
 
 

@@ -434,7 +434,6 @@ public class Fami {
         val by = new Dim(line.b().y().u());
         val y = (ay + by).half();
 
-        // TODO min 1 ?
         val w = ax - bx;
         val h = ay - by;
 

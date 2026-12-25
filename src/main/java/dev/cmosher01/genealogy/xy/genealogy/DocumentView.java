@@ -29,7 +29,7 @@ import java.util.List;
 import static dev.cmosher01.genealogy.xy.Solarized.*;
 
 @RequiredArgsConstructor
-public class ChartView {
+public class DocumentView {
     private static final boolean ALWAYS_SHOW_ALL_FAMILY_LINES = false;
 
     private static final boolean BOUNDS_FILL = true;
@@ -41,7 +41,7 @@ public class ChartView {
 
 
     private final @NonNull DocumentModel doc;
-    private final ZoomPanModel modelZoomPan;
+    private final @NonNull ZoomPanModel modelZoomPan;
     private final @NonNull List<@NonNull IndiView> viewIndis = new ArrayList<>();
     private final @NonNull List<@NonNull FamiView> viewFamis = new ArrayList<>();
 

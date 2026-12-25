@@ -53,7 +53,7 @@ dependencies {
         exclude group: 'nu.mine.mosher.mopper', module: 'mopper'
     }
     implementation 'org.xerial:sqlite-jdbc:latest.release'
-    implementation 'com.itextpdf:itext7-core:latest.release'
+    implementation 'com.itextpdf:itext-core:latest.release'
 
 
 

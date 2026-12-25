@@ -18,7 +18,6 @@
 package dev.cmosher01.genealogy.xy;
 
 import dev.cmosher01.genealogy.xy.genealogy.*;
-import dev.cmosher01.geom.Grid;
 import lombok.*;
 
 import javax.swing.*;
@@ -47,7 +46,7 @@ public class FamilyTreeXyEditorApplication {
         val viewStatusBar = new StatusBarView(modelStatusBar);
         val viewAxes = new AxesView(modelZoomPan);
         val viewZoomPan = new ZoomPanView(modelZoomPan);
-        val viewChart = new ChartView(modelDocument, modelZoomPan);
+        val viewChart = new DocumentView(modelDocument, modelZoomPan);
         val viewDragSelection = new DragSelectionView(modelDragSelection);
         val viewMain = new MainView(modelZoomPan, viewZoomPan, modelDocument, viewChart, viewDragSelection, viewAxes);
         val viewMenu = new MenuView(modelDocument);

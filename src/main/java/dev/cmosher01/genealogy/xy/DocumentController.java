@@ -169,7 +169,7 @@ public class DocumentController {
     private final @NonNull FrameView viewFrame;
     private final @NonNull MenuView viewMenu;
     private final @NonNull MainView viewMain;
-    private final @NonNull ChartView viewChart; // TODO can this refer to a DocumentView instead?
+    private final @NonNull DocumentView viewChart;
     private final @NonNull ChartCommandController controllerChartCommand;
 
 

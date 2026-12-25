@@ -17,7 +17,7 @@
 
 package dev.cmosher01.genealogy.xy;
 
-import dev.cmosher01.genealogy.xy.genealogy.ChartView;
+import dev.cmosher01.genealogy.xy.genealogy.DocumentView;
 import lombok.*;
 
 import java.awt.*;
@@ -33,12 +33,12 @@ public final class MainView extends Canvas {
     private final @NonNull ZoomPanModel modelZoomPan;
     private final @NonNull ZoomPanView viewZoomPan;
     private final @NonNull DocumentModel modelDocument;
-    private final @NonNull ChartView viewChart;
+    private final @NonNull DocumentView viewChart;
     private final @NonNull DragSelectionView viewDragSelection;
     private final @NonNull AxesView viewAxes;
 
 
-    public MainView(final @NonNull ZoomPanModel modelZoomPan, final @NonNull ZoomPanView viewZoomPan, final @NonNull DocumentModel modelDocument, final @NonNull ChartView viewChart, final @NonNull DragSelectionView viewDragSelection, final @NonNull AxesView viewAxes) {
+    public MainView(final @NonNull ZoomPanModel modelZoomPan, final @NonNull ZoomPanView viewZoomPan, final @NonNull DocumentModel modelDocument, final @NonNull DocumentView viewChart, final @NonNull DragSelectionView viewDragSelection, final @NonNull AxesView viewAxes) {
         super(BACKGROUND_COLOR);
         this.modelZoomPan = modelZoomPan;
         this.viewZoomPan = viewZoomPan;

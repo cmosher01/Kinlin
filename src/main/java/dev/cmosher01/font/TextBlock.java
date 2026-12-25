@@ -83,14 +83,12 @@ public class TextBlock {
 
 
 
-
     private static @NonNull TextBlock create(final @NonNull List<@NonNull AttributedString> s, final float wMax) {
         val layouts = layouts(s, wMax);
         val dims = dimensions(layouts);
         val lines = lines(layouts, dims);
         return new TextBlock(dims, lines);
     }
-
 
     private static @NonNull List<TextLayout> layouts(final @NonNull List<@NonNull AttributedString> rs, final float wMax) {
         val ret = new ArrayList<TextLayout>();

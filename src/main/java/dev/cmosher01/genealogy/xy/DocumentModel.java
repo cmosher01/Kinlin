@@ -44,6 +44,9 @@ public class DocumentModel {
     private @NonNull FileName filename = FileName.of("");
     private boolean dirty ;
 
+    // TODO allow user to (optionally) select a PAGE SIZE and MARGIN SIZE
+    // show the page breaks in the view
+    // use the page breaks to split the chart into pages for PDF export
 
 
     public boolean isPresent() {

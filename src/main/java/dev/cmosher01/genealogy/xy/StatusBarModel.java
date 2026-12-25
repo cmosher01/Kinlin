@@ -97,14 +97,4 @@ public final class StatusBarModel {
 
         return opt_canvas_mouseEvnt.orElse(opt_canvas_mouseInfo.orElse(opt_canvas_mousePane.orElse(canvas_mouseEvntPrev)));
     }
-
-    // will we ever need this?
-//    public boolean inBounds() {
-//        // TODO check for nulls; use doubles
-//        val siz = this.view.getSize();
-//        val loc = this.view.getLocationOnScreen();
-//        val vp = new Rectangle(loc.x, loc.y, siz.width, siz.height);
-//        val mousePosition = MouseInfo.getPointerInfo().getLocation();
-//        return vp.contains(mousePosition);
-//    }
 }

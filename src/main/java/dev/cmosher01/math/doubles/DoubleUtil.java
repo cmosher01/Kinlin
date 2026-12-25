@@ -118,10 +118,22 @@ public final class DoubleUtil {
     // returns NaN if n is NaN
     // if i == 0 and n is near zero, the result will be +0.0D (even if n is negative)
     // to avoid this behavior call one of the clearXxxZero methods
-    public static @NonNull Double clearAt(final @NonNull Double n, final int i) {
+    public static @NonNull Double clearAt(final @NonNull Double n, final long i) {
         return n == fp(i) ? i : n;
     }
 
+    // returns: if n is near any int i, then i, else n
+    public static @NonNull Double clearAtInt(final @NonNull Double n) {
+        return clearAt(n, asLong(n));
+    }
+
+    public static int ceil(final double n) {
+        return (int)Math.round(Math.rint(Math.ceil(clearAtInt(n))));
+    }
+
+    public static int floor(final double n) {
+        return (int)Math.round(Math.rint(Math.floor(clearAtInt(n))));
+    }
 
 // I don't think we actually need these at all. Math.min and max should work fine in all cases (except testing for equality)
 //    public static Double Xmin(final @NonNull Double a, final @NonNull Double b) {

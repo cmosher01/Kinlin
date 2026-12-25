@@ -21,6 +21,8 @@ import dev.cmosher01.geom.*;
 import lombok.NonNull;
 
 import java.util.*;
+
+import static dev.cmosher01.genealogy.xy.genealogy.Layout.POINT_RANDOM;
 /*
     NOTES
 
@@ -73,24 +75,17 @@ public class MovablePoint {
 
 
 
-    private static final boolean FAIL_SAFE = true; // TODO
-//    private static final boolean FAIL_SAFE = false;
-    private static final @NonNull Point POINT_RANDOM = new Point(new Coord(73D), new Coord(37D));
     /**
      * Gets the resulting point, in this order of priority:
      * user modified, layout modified, original point.
      * This method is most useful when you have already
      * guaranteed the point exists (e.g., via layoutMoveTo).
      *
-     * @return the point
-     * @throws NoSuchElementException if no points are present
+     * @return the point (But, as a fail-safe, returns
+     *         (73,37) if none of the points exist.)
      */
-    @SuppressWarnings("OptionalGetWithoutIsPresent")
     public @NonNull Point get() {
-        if (FAIL_SAFE && this.cache.isEmpty()) {
-            return POINT_RANDOM;
-        }
-        return this.cache.get();
+        return getOrElse(POINT_RANDOM);
     }
 
     /**
@@ -138,16 +133,13 @@ public class MovablePoint {
     public void move(final @NonNull Xlation d, final @NonNull Grid grid) {
         if (this.raw.empty()) {
             anchor();
-            if (FAIL_SAFE && this.raw.empty()) {
-                this.raw = get();
-            }
         }
         (this.raw) += d;
         userMoveTo(grid.snap(this.raw));
     }
 
     public void anchor() {
-        this.raw = getOrElse(Point.NULL);
+        this.raw = get();
     }
 
 
@@ -159,6 +151,7 @@ public class MovablePoint {
      * @return true if the original point exists (and is
      * therefore being OVERRIDDEN by this layout move).
      */
+    @SuppressWarnings("UnusedReturnValue")
     public boolean layoutMoveTo(final @NonNull Point pt) {
         this.layout = Optional.of(pt);
         update();
