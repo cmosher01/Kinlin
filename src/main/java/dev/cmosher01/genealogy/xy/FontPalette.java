@@ -76,7 +76,7 @@ public class FontPalette {
 
 
     private static final int COUNT_EM = 16;
-    private static final @NonNull String PLAQUE_MAX = "M".repeat(COUNT_EM);
+    public static final @NonNull String PLAQUE_MAX = "M".repeat(COUNT_EM);
 
     private static @NonNull Dim maxWidth(final @NonNull FontPalette f) {
         val attrs = f.bold().getAttributes();

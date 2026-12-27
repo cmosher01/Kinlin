@@ -54,6 +54,7 @@ dependencies {
     }
     implementation 'org.xerial:sqlite-jdbc:latest.release'
     implementation 'com.itextpdf:itext-core:latest.release'
+    implementation 'com.itextpdf:layout:latest.release'
 
 
 

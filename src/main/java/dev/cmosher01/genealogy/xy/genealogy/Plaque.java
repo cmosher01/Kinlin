@@ -30,9 +30,9 @@ import java.util.*;
 
 @RequiredArgsConstructor
 public class Plaque {
-    private final @NonNull GedcomIndiName name;
-    private final @NonNull String lifespan;
-    private final @NonNull String place;
+    @Getter private final @NonNull GedcomIndiName name;
+    @Getter private final @NonNull String lifespan;
+    @Getter private final @NonNull String place;
 
     private @NonNull TextBlock text = TextBlock.EMPTY;
 

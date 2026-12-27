@@ -25,6 +25,8 @@ import lombok.extern.slf4j.Slf4j;
 import java.io.IOException;
 import java.nio.file.Path;
 
+import static dev.cmosher01.genealogy.xy.FontPalette.PLAQUE_MAX;
+
 @Slf4j
 public class Fonts {
     @Deprecated
@@ -50,5 +52,9 @@ public class Fonts {
     @SneakyThrows
     public static @NonNull PdfFont createFont(final @NonNull String nameStandard) {
         return PdfFontFactory.createFont(nameStandard);
+    }
+
+    public static double maxWidth(final @NonNull PdfFont boldFont, final float fontSize) {
+        return boldFont.getWidth(PLAQUE_MAX, fontSize);
     }
 }

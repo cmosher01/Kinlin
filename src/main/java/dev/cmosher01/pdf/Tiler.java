@@ -42,6 +42,10 @@ public class Tiler {
     private final float pp; // font size for page numbers (row/col)
 
     public void paginate(final PdfFormXObject form) {
+        if (this.scale <= 0) {
+            throw new IllegalArgumentException("Scale must be greater than zero.");
+        }
+
         val bbox = form.getBBox();
 
         if (bbox == null || bbox.size() != 4) {
@@ -77,14 +81,17 @@ public class Tiler {
             throw new IllegalArgumentException("Invalid overlap");
         }
 
+        val wScaled = this.scale * wArt;
+        val hScaled = this.scale * hArt;
+
         val dx = wUsePage-this.v;
         val dy = hUsePage-this.v;
 
-        val nc = DoubleUtil.ceil((wArt-this.v) / dx);
-        val nr = DoubleUtil.ceil((hArt-this.v) / dy);
+        val nc = DoubleUtil.ceil((wScaled-this.v) / dx);
+        val nr = DoubleUtil.ceil((hScaled-this.v) / dy);
 
-        double dxCtr = Math.max(0.0, (wUsePage - wArt) / 2D);
-        double dyCtr = Math.max(0.0, (hUsePage - hArt) / 2D);
+        double dxCtr = (dx*(nc-1) + wUsePage - wScaled) / 2D;
+        double dyCtr = (dy*(nr-1) + hUsePage - hScaled) / 2D;
 
         System.out.printf("wPage: %.1f, hPage: %.1f, m: %.1f, v: %.1f\n", this.dimPage.getWidth(), this.dimPage.getHeight(), this.m, this.v);
         System.out.printf("l: %.1f, r: %.1f, t: %.1f, b: %.1f, w: %.1f, h: %.1f\n", lArt, rArt, tArt, bArt, wArt, hArt);
@@ -106,10 +113,10 @@ public class Tiler {
         var p = 0;
 
         for (var ir = nr-1; 0 <= ir; --ir) {
-            final double yXlate = this.m + dyCtr - (bArt + ir * dy);
+            final double yXlate = this.m + dyCtr - (scale*bArt + ir*dy);
 
             for (var ic = 0; ic < nc; ++ic) {
-                final double xXlate = this.m + dxCtr - (lArt + ic * dx);
+                final double xXlate = this.m + dxCtr - (scale*lArt + ic*dx);
                 System.out.printf("p: %03d, c: %02d, r: %02d, x: %7.1f, y: %7.1f\n", p, ic, ir, xXlate, yXlate);
 
                 p++;
@@ -122,7 +129,7 @@ public class Tiler {
                     pc.clip();
                     pc.endPath();
 
-                    pc.concatMatrix(1D, TILT, SLANT, 1D, xXlate, yXlate);
+                    pc.concatMatrix(this.scale, TILT, SLANT, this.scale, xXlate, yXlate);
                     pc.addXObject(form);
                 }
                 pc.restoreState();

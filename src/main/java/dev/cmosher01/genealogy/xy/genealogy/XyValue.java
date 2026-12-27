@@ -19,6 +19,7 @@ package dev.cmosher01.genealogy.xy.genealogy;
 
 import dev.cmosher01.geom.*;
 import lombok.*;
+import org.jspecify.annotations.Nullable;
 
 import java.awt.geom.Point2D;
 import java.io.StringReader;
@@ -35,8 +36,8 @@ public class XyValue {
     private final @NonNull Coord y;
     private final @NonNull String error;
 
-    public static XyValue create(final @NonNull String s) {
-        if (s.isBlank()) {
+    public static @NonNull XyValue create(final @Nullable String s) {
+        if (Objects.isNull(s) || s.isBlank()) {
             return new XyValue(Coord.NULL, Coord.NULL, false, "");
         }
 
@@ -79,7 +80,7 @@ public class XyValue {
         return new XyValue(new Coord(x), new Coord(y), exists, error);
     }
 
-    private XyValue(final @NonNull Coord x, final @NonNull Coord y, boolean exists, final @NonNull String error) {
+    private XyValue(final @NonNull Coord x, final @NonNull Coord y, final boolean exists, final @NonNull String error) {
         this.x = x;
         this.y = y;
         this.exists = exists;

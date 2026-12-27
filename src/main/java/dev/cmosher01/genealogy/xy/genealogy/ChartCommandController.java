@@ -216,7 +216,7 @@ public class ChartCommandController {
         // todo ask these in a dialog
         val path = Path.of("tiled-output3.pdf");
         val paper = PageSize.LETTER.rotate();
-        final float scale = 1.0F;
+        final float scale = 0.25F;
         final float margin = 36F;
         final float overlap = 12F;
 

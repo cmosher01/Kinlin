@@ -19,6 +19,7 @@ package dev.cmosher01.pdf;
 
 import com.itextpdf.io.font.constants.StandardFonts;
 import com.itextpdf.kernel.font.*;
+import dev.cmosher01.geom.Dim;
 import lombok.*;
 
 import java.nio.file.Path;
@@ -51,5 +52,9 @@ public class FontPalette {
 
     private static @NonNull PdfFont createFont(final @NonNull Path path) {
         return Fonts.getFontOrDefault(path);
+    }
+
+    public @NonNull Dim maxWidth() {
+        return new Dim(Fonts.maxWidth(this.bold, this.large));
     }
 }
