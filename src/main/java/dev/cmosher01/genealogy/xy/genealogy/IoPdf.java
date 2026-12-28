@@ -216,12 +216,23 @@ public class IoPdf {
         final var tokens = name.tokenized();
         for (final var token : tokens) {
             switch (token) {
-                case NULL -> {}
-                case UNKNOWN -> p.add(new Text("?").setFont(fontRegular).setFontSize(fsLarge));
-                case SPACE -> p.add(new Text(" ").setFont(fontRegular).setFontSize(fsLarge));
-                case GIVEN0 -> p.add(new Text(name.given0()).setFont(fontBold).setFontSize(fsLarge));
-                case SUR -> p.add(new Text(name.sur()).setFont(fontRegular).setFontSize(fsLarge));
-                case GIVEN1 -> p.add(new Text(name.given1()).setFont(fontRegular).setFontSize(fsLarge));
+                case NULL ->
+                    {}
+                case SPACE ->
+                    p.add(new Text(" ")
+                        .setFont(fontRegular).setFontSize(fsLarge));
+                case UNKNOWN ->
+                    p.add(new Text("?")
+                        .setFont(fontRegular).setFontSize(fsLarge));
+                case GIVEN0 ->
+                    p.add(new Text(name.given0())
+                        .setFont(fontBold).setFontSize(fsLarge));
+                case SUR ->
+                    p.add(new Text(name.sur())
+                        .setFont(fontRegular).setFontSize(fsLarge));
+                case GIVEN1 ->
+                    p.add(new Text(name.given1())
+                        .setFont(fontRegular).setFontSize(fsLarge));
             }
         }
         val dates = plaque.getLifespan();
