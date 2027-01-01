@@ -218,7 +218,7 @@ public class DocumentController {
                 if (a == DialogViews.QuitOptions.SAVE || a == DialogViews.QuitOptions.TIMED_OUT) {
                     final Optional<Path> optPath;
                     if (this.document.isFileReadOnly()) {
-                        optPath = this.viewFrame.dialogs().saveAsFileDialog(Optional.of(this.document.suggestSaveAsPath()));
+                        optPath = this.viewFrame.dialogs().saveAsFileDialog(Optional.of(this.document.suggestSaveAsPath()), MenuView.CMD_SAVE_AS);
                     } else {
                         optPath = Optional.of(this.document.suggestSaveAsPath());
                     }
@@ -315,7 +315,7 @@ public class DocumentController {
     public boolean saveAs(final boolean attended) {
         final Optional<Path> optPath;
         if (attended) {
-            optPath = this.viewFrame.dialogs().saveAsFileDialog(Optional.of(this.document.suggestSaveAsPath()));
+            optPath = this.viewFrame.dialogs().saveAsFileDialog(Optional.of(this.document.suggestSaveAsPath()), MenuView.CMD_SAVE_AS);
         } else {
             optPath = Optional.of(this.document.suggestSaveAsPath());
         }

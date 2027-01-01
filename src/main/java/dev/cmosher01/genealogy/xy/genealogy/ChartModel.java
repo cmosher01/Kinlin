@@ -71,11 +71,13 @@ public class ChartModel {
 
 
     public void updateBounds() {
-        this.bounds = bounds(this.indis);
+        this.bounds = bounds(this.indis, this.famis);
     }
 
-    private static @NonNull Rect bounds(final @NonNull List<@NonNull Indi> indis) {
-        return Rect.bounds(indis.stream().map(Indi::bounds).toList());
+    private static @NonNull Rect bounds(final @NonNull List<@NonNull Indi> indis, final @NonNull List<@NonNull Fami> famis) {
+        var boundsIndis = Rect.bounds(indis.stream().map(Indi::bounds).toList());
+        var boundsFamis = Rect.bounds(famis.stream().map(Fami::getBounds).toList());
+        return Rect.bounds(List.of(boundsIndis, boundsFamis));
     }
 
     public @NonNull Rect bounds() {
@@ -191,5 +193,9 @@ public class ChartModel {
 
     public @NonNull Grid grid() {
         return this.grid;
+    }
+
+    public void pageSetup(final @NonNull FrameView viewFrame, final @NonNull PageModel modelPage) {
+        new PageSetupDialog(viewFrame, modelPage).dialog();
     }
 }

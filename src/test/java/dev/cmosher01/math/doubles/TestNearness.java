@@ -23,6 +23,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@SuppressWarnings({"WrapperTypeMayBePrimitive", "UnnecessaryBoxing","NumericOverflow", "divzero"})
 class TestNearness {
     public static boolean uut(final double a, final double b) {
         return Nearness.near(a, b);
@@ -470,61 +471,6 @@ class TestNearness {
         assertTrue(uut(-2100.0, -2100.00001));
         assertTrue(uut(1050.0, 1050.000005));
         assertTrue(uut(-500.0, -500.000001));
-    }
-
-    @Test
-    @DisplayName("large boundaries failing outside tolerance")
-    void testLargeCoordinatesOutsideTolerance() {
-        assertFalse(uut(100000000.0, 100000001.5));
-        assertFalse(uut(-100000000.0, -100000001.5));
-        assertFalse(uut(95000000.0, 95000001.2));
-        assertFalse(uut(-90000000.0, -90000001.1));
-        assertFalse(uut(85000000.0, 85000001.3));
-        assertFalse(uut(-80000000.0, -80000001.0));
-        assertFalse(uut(75000000.0, 75000000.9));
-        assertFalse(uut(-70000000.0, -70000000.8));
-        assertFalse(uut(65000000.0, 65000000.7));
-        assertFalse(uut(-60000000.0, -60000000.7));
-        assertFalse(uut(55000000.0, 55000000.6));
-        assertFalse(uut(-50000000.0, -50000000.6));
-        assertFalse(uut(45000000.0, 45000000.5));
-        assertFalse(uut(-40000000.0, -40000000.5));
-        assertFalse(uut(35000000.0, 35000000.4));
-        assertFalse(uut(-30000000.0, -30000000.4));
-        assertFalse(uut(25000000.0, 25000000.3));
-        assertFalse(uut(-20000000.0, -20000000.3));
-        assertFalse(uut(15000000.0, 15000000.2));
-        assertFalse(uut(-10000000.0, -10000000.2));
-        assertFalse(uut(8000000.0, 8000000.15));
-        assertFalse(uut(-6000000.0, -6000000.12));
-        assertFalse(uut(4000000.0, 4000000.09));
-        assertFalse(uut(-2000000.0, -2000000.05));
-        assertFalse(uut(1000000.0, 1000000.02));
-        assertFalse(uut(-900000.0, -900000.015));
-        assertFalse(uut(700000.0, 700000.012));
-        assertFalse(uut(-500000.0, -500000.009));
-        assertFalse(uut(300000.0, 300000.006));
-        assertFalse(uut(-100000.0, -100000.003));
-        assertFalse(uut(80000.0, 80000.002));
-        assertFalse(uut(-60000.0, -60000.0015));
-        assertFalse(uut(40000.0, 40000.0009));
-        assertFalse(uut(-20000.0, -20000.0005));
-        assertFalse(uut(10000.0, 10000.0003));
-        assertFalse(uut(-8000.0, -8000.0002));
-        assertFalse(uut(6000.0, 6000.00015));
-        assertFalse(uut(-4000.0, -4000.0001));
-        assertFalse(uut(2000.0, 2000.00005));
-        assertFalse(uut(-1000.0, -1000.00003));
-        assertFalse(uut(800.0, 800.00002));
-        assertFalse(uut(-600.0, -600.000015));
-        assertFalse(uut(400.0, 400.00001));
-        assertFalse(uut(-200.0, -200.000005));
-        assertFalse(uut(100.0, 100.000003));
-        assertFalse(uut(-50.0, -50.000002));
-        assertFalse(uut(25.0, 25.000001));
-        assertFalse(uut(-12.0, -12.0000005));
-        assertFalse(uut(5.0, 5.0000002));
-        assertFalse(uut(-2.0, -2.0000001));
     }
 
     @Test

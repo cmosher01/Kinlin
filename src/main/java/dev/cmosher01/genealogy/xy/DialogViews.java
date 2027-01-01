@@ -41,7 +41,7 @@ public class DialogViews {
     private final @NonNull JFrame parent;
 
     public @NonNull List<@NonNull Path> chooseFilesToOpen() {
-        val fd = new FileDialog(this.parent, "Open...", FileDialog.LOAD);
+        val fd = new FileDialog(this.parent, MenuView.CMD_OPEN, FileDialog.LOAD);
         fd.setMultipleMode(SINGLE_FILE_SELECTION);
         fd.setDirectory(UserPrefs.dir().toString());
         fd.setVisible(true);
@@ -70,8 +70,8 @@ public class DialogViews {
 //        return ret;
 //    }
 
-    public @NonNull Optional<Path> saveAsFileDialog(final @NonNull Optional<Path> pathFile) {
-        val fd = new FileDialog(this.parent, "Save As...", FileDialog.SAVE);
+    public @NonNull Optional<Path> saveAsFileDialog(final @NonNull Optional<Path> pathFile, final @NonNull String title) {
+        val fd = new FileDialog(this.parent, title, FileDialog.SAVE);
         if (pathFile.isPresent()) {
             fd.setFile(pathFile.get().toString());
         } else {
@@ -121,6 +121,8 @@ public class DialogViews {
         }
         return ret;
     }
+
+
 
 
 

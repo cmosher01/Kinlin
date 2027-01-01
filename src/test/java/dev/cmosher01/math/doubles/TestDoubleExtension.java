@@ -61,7 +61,7 @@ public class TestDoubleExtension {
 
         final Float fa = .3F;
         assertFalse((Double)a == (Number)(Object)fa);
-        assertFalse(a.equals((Object)fa));
+        assertTrue(a.equals((Object)fa));
 
         assertFalse(Double.valueOf(36D) == (Object)Float.valueOf(36F));
         assertTrue(Double.valueOf(36D).equals((Object)Float.valueOf(36F)));

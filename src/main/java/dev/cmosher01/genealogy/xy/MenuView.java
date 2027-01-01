@@ -37,15 +37,14 @@ public class MenuView extends JMenuBar {
     // TODO store as resources for internationalization purposes
     private static final @NonNull String MENU_FILE = "File";
     private static final @NonNull String CMD_NEW = "New";
-    private static final @NonNull String CMD_OPEN = "Open"+DDD;
+    public static final @NonNull String CMD_OPEN = "Open"+DDD;
     private static final @NonNull String CMD_CLOSE = "Close";
     private static final @NonNull String CMD_SAVE = "Save";
-    private static final @NonNull String CMD_SAVE_AS = "Save As"+DDD;
-    private static final @NonNull String CMD_EXPORT_PDF = "Export PDF"+DDD; // domain-specific
-    private static final @NonNull String CMD_EXPORT_MOD = "Export Modified As Skeleton"+DDD; // domain-specific
-    private static final @NonNull String CMD_EXPORT_ALL = "Export All As Skeleton"+DDD; // domain-specific
-    private static final @NonNull String CMD_PAGE_SETUP = "Page Setup";
-    private static final @NonNull String CMD_PRINT = "Print"+DDD;
+    public static final @NonNull String CMD_SAVE_AS = "Save As"+DDD;
+    public static final @NonNull String CMD_EXPORT_MOD = "Export Modified As Skeleton"+DDD; // domain-specific
+    public static final @NonNull String CMD_EXPORT_ALL = "Export All As Skeleton"+DDD; // domain-specific
+    public static final @NonNull String CMD_PAGE_SETUP = "Page Setup"+DDD;
+    public static final @NonNull String CMD_PRINT = "Print to PDF"+DDD;
     private static final @NonNull String CMD_QUIT = "Quit "+APP_NAME;
 
     private static final @NonNull String MENU_EDIT = "Edit";
@@ -56,18 +55,20 @@ public class MenuView extends JMenuBar {
     private static final @NonNull String CMD_PASTE = "Paste";
     private static final @NonNull String CMD_DELETE = "Delete";
     private static final @NonNull String CMD_SELECT_All = "Select All";
-    private static final @NonNull String CMD_FIND = "Find"+DDD;
+    public static final @NonNull String CMD_FIND = "Find"+DDD;
     private static final @NonNull String CMD_FIND_NEXT = "Find Next";
     private static final @NonNull String CMD_FIND_PREVIOUS = "Find Previous";
     private static final @NonNull String CMD_NUDGE = "Nudge"; // domain-specific
-    private static final @NonNull String CMD_GRID = "Grid"+DDD; // domain-specific
-    private static final @NonNull String CMD_PREFERENCES = "Preferences"+DDD;
+    public static final @NonNull String CMD_GRID = "Grid"+DDD; // domain-specific
+    public static final @NonNull String CMD_PREFERENCES = "Preferences"+DDD;
 
     private static final @NonNull String MENU_VIEW = "View";
     private static final @NonNull String CMD_FIT = "Fit"; // domain-specific
     private static final @NonNull String CMD_CENTER = "Center"; // domain-specific
     private static final @NonNull String CMD_JUMP = "Jump"; // domain-specific
     private static final @NonNull String CMD_RESET = "Reset"; // domain-specific
+    // TODO Show/Hide lines of off-screen people
+    // TODO Show/Hide page breaks
 
     private static final @NonNull String MENU_HELP = "Help";
     private static final @NonNull String CMD_HELP = "Help";
@@ -84,7 +85,6 @@ public class MenuView extends JMenuBar {
     private final @NonNull ActiveMenu actClose = ActiveMenu.create(CMD_CLOSE, ACCEL_CLOSE);
     private final @NonNull ActiveMenu actSave = ActiveMenu.create(CMD_SAVE, ACCEL_SAVE);
     private final @NonNull ActiveMenu actSaveAs = ActiveMenu.create(CMD_SAVE_AS, ACCEL_SAVE_AS);
-    private final @NonNull ActiveMenu actExportPdf = ActiveMenu.create(CMD_EXPORT_PDF, ACCEL_EXPORT_PDF);
     private final @NonNull ActiveMenu actExportMod = ActiveMenu.create(CMD_EXPORT_MOD, ACCEL_EXPORT_MOD);
     private final @NonNull ActiveMenu actExportAll = ActiveMenu.create(CMD_EXPORT_ALL, ACCEL_EXPORT_ALL);
     private final @NonNull ActiveMenu actPageSetup = ActiveMenu.create(CMD_PAGE_SETUP, ACCEL_PAGE_SETUP);
@@ -129,12 +129,11 @@ public class MenuView extends JMenuBar {
         menuFile.add(this.actSave.menu());
         menuFile.add(this.actSaveAs.menu());
         menuFile.addSeparator();
-        menuFile.add(this.actExportPdf.menu());
+        menuFile.add(this.actPageSetup.menu());
+        menuFile.add(this.actPrint.menu());
+        menuFile.addSeparator();
         menuFile.add(this.actExportMod.menu());
         menuFile.add(this.actExportAll.menu());
-//        menuFile.addSeparator();
-//        menuFile.add(this.actPageSetup.menu());
-//        menuFile.add(this.actPrint.menu());
         menuFile.addSeparator();
         menuFile.add(this.actQuit.menu());
         add(menuFile);
@@ -183,9 +182,10 @@ public class MenuView extends JMenuBar {
         this.actClose.setEnabled(this.modelDocument.isOpen());
         this.actSave.setEnabled(this.modelDocument.isOpen());
         this.actSaveAs.setEnabled(this.modelDocument.isOpen());
-        this.actExportPdf.setEnabled(this.modelDocument.isOpen());
         this.actExportMod.setEnabled(this.modelDocument.isOpen());
         this.actExportAll.setEnabled(this.modelDocument.isOpen());
+        this.actPageSetup.setEnabled(this.modelDocument.isOpen());
+        this.actPrint.setEnabled(this.modelDocument.isOpen());
 
         this.actUndo.setEnabled(this.modelDocument.canUndo());
         this.actRedo.setEnabled(this.modelDocument.canRedo());
@@ -218,9 +218,6 @@ public class MenuView extends JMenuBar {
     }
     public void setSaveAs(final @NonNull Runnable lambda) {
         this.actSaveAs.setAction(lambda);
-    }
-    public void setExportPdf(final @NonNull Runnable lambda) {
-        this.actExportPdf.setAction(lambda);
     }
     public void setExportMod(final @NonNull Runnable lambda) {
         this.actExportMod.setAction(lambda);

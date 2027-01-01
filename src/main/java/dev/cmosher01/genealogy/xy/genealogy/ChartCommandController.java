@@ -19,8 +19,6 @@ package dev.cmosher01.genealogy.xy.genealogy;
 
 import com.itextpdf.kernel.geom.PageSize;
 import com.itextpdf.kernel.pdf.*;
-import com.itextpdf.kernel.pdf.canvas.PdfCanvas;
-import com.itextpdf.kernel.pdf.xobject.PdfFormXObject;
 import dev.cmosher01.genealogy.xy.*;
 import dev.cmosher01.geom.*;
 import dev.cmosher01.pdf.FontPalette;
@@ -37,6 +35,7 @@ import java.util.*;
 @Slf4j
 public class ChartCommandController {
     private final @NonNull DocumentModel model;
+    private final @NonNull PageModel modelPage;
     private final @NonNull ZoomPanModel zp;
     private final @NonNull MainView viewMain;
     private final @NonNull MenuView viewMenu;
@@ -48,9 +47,10 @@ public class ChartCommandController {
     private @NonNull final Jumper jumper = new Jumper();
 
 
-    public ChartCommandController(final @NonNull ZoomPanModel zp, final @NonNull DocumentModel model, final @NonNull MainView viewMain, final @NonNull MenuView viewMenu, final @NonNull FrameView viewFrame, final @NonNull StatusBarView viewStatusBar) {
+    public ChartCommandController(final @NonNull ZoomPanModel zp, final @NonNull DocumentModel model, final @NonNull PageModel modelPage, final @NonNull MainView viewMain, final @NonNull MenuView viewMenu, final @NonNull FrameView viewFrame, final @NonNull StatusBarView viewStatusBar) {
         this.zp = zp;
         this.model = model;
+        this.modelPage = modelPage;
         this.viewMain = viewMain;
         this.viewMenu = viewMenu;
         this.viewFrame = viewFrame;
@@ -88,7 +88,7 @@ public class ChartCommandController {
 
     public void find() {
         val result = Optional.ofNullable(JOptionPane.showInputDialog(this.viewMain,
-            "Enter name to search for:", "Find", JOptionPane.QUESTION_MESSAGE, null, null,
+            "Enter name to search for:", MenuView.CMD_FIND, JOptionPane.QUESTION_MESSAGE, null, null,
             this.lastFind));
         if (result.isPresent()) {
             val s = result.get().toString().strip();
@@ -212,21 +212,22 @@ public class ChartCommandController {
 
 
 
+    public void pageSetup() {
+        this.model.getModel().get().pageSetup(this.viewFrame, this.modelPage);
+    }
+
     public void exportPdf() {
-        // todo ask these in a dialog
-        val path = Path.of("tiled-output3.pdf");
-        val paper = PageSize.LETTER.rotate();
-        final float scale = 0.25F;
-        final float margin = 36F;
-        final float overlap = 12F;
-
-        val palette = new FontPalette(7.0F);
-
-        try {
-            IoPdf.export(this.model, paper, scale, margin, overlap, palette, path);
-        } catch (final Exception e) {
-            log.error("Error trying to export to PDF file.", e);
-            // todo notify user
+        val optPath = this.viewFrame.dialogs().saveAsFileDialog(Optional.of(this.model.suggestPdfPath()), MenuView.CMD_PRINT);
+        if (optPath.isPresent()) {
+            val palette = new FontPalette(7.0F);
+            val chart = this.model.model();
+            this.modelPage.refresh(chart.bounds());
+            try {
+                IoPdf.export(chart, this.modelPage, palette, optPath.get());
+            } catch (final Exception e) {
+                log.error("Error trying to export to PDF file.", e);
+                // todo notify user
+            }
         }
     }
 

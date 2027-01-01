@@ -40,6 +40,7 @@ public class FamilyTreeXyEditorApplication {
         val modelDragSelection = new DragSelectionModel();
         val modelFont = new FontModel();
         val modelDocument = new DocumentModel(modelFont);
+        val modelPage = new PageModel();
 
         // VIEW
         val viewMouse = new MouseView();
@@ -55,7 +56,7 @@ public class FamilyTreeXyEditorApplication {
         // CONTROLLER
         val controllerZoomPanMouse = new ZoomPanMouseController(modelZoomPan);
         val controllerChartMouse = new ChartMouseController(modelZoomPan, modelDocument, viewMenu);
-        val controllerChartCommand = new ChartCommandController(modelZoomPan, modelDocument, viewMain, viewMenu, viewFrame, viewStatusBar);
+        val controllerChartCommand = new ChartCommandController(modelZoomPan, modelDocument, modelPage, viewMain, viewMenu, viewFrame, viewStatusBar);
         val controllerDragSelection = new DragSelectionController<>(modelDragSelection, modelDocument, modelZoomPan, viewMenu);
         val controllerStatusBar = new StatusBarController(modelStatusBar, viewStatusBar, viewMain);
         val controllerCommands = new CommandController(viewFrame, viewMenu);

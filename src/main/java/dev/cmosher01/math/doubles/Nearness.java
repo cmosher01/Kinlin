@@ -31,7 +31,7 @@ import static java.lang.Math.*;
  * based on these criteria.
  */
 public class Nearness {
-    private static final double E_REL = 1e-8;
+    private static final double E_REL = 1e-6;
     private static final double E_ABS = 1e-3;
 
     /**

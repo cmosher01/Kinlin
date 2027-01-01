@@ -33,14 +33,10 @@ public class CommandController {
     public void newFile() {
     }
 
-    public void pageSetup() {
-    }
 
-    public void print() {
-    }
 
     public void print(final List<Path> paths) {
-        // TODO ??? export PDFs ???
+        // TODO ??? (unattended) export PDFs ???
     }
 
 

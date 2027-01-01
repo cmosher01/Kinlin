@@ -29,9 +29,10 @@ import com.itextpdf.layout.layout.*;
 import com.itextpdf.layout.properties.*;
 import com.itextpdf.layout.renderer.ParagraphRenderer;
 import com.itextpdf.layout.splitting.DefaultSplitCharacters;
-import dev.cmosher01.genealogy.xy.DocumentModel;
+import dev.cmosher01.genealogy.xy.*;
 import dev.cmosher01.geom.*;
 import dev.cmosher01.pdf.*;
+import dev.cmosher01.pdf.FontPalette;
 import lombok.*;
 
 import java.awt.geom.Rectangle2D;
@@ -51,23 +52,13 @@ public class IoPdf {
     private static final Color COLOR_TEXT = ColorConstants.BLACK;
     private static final Color COLOR_LINE = ColorConstants.BLACK;
 
-    public static void export(
-        final @NonNull DocumentModel model,
-        final @NonNull PageSize paper,
-        final float scale,
-        final float margin,
-        final float overlap,
-        final @NonNull FontPalette palette,
-        final @NonNull Path path)
-    throws IOException {
-        val form = new PdfFormXObject(buildStream(model.bounds()));
+    public static void export(final @NonNull ChartModel model, final @NonNull PageModel modelPage, final @NonNull FontPalette palette, final @NonNull Path path) throws IOException {
+        val form = new PdfFormXObject(buildStream(modelPage.getBbox()));
         form.getResources();
-        val doc = new PdfDocument(new PdfWriter(path.toFile()));
-
-        drawChart(model.model(), palette, form, doc);
-        new Tiler(doc, palette.getMeta(), scale, margin, overlap, paper, palette.getPp()).paginate(form);
-
-        doc.close();
+        try (val doc = new PdfDocument(new PdfWriter(path.toFile()))) {
+            drawChart(model, palette, form, doc);
+            new Tiler(doc, modelPage, palette.getMeta(), palette.getPp()).paginate(form);
+        }
     }
 
 
@@ -86,23 +77,14 @@ public class IoPdf {
         pc.release();
     }
 
-    private static @NonNull PdfStream buildStream(final @NonNull Rectangle2D bnd) {
+    private static @NonNull PdfStream buildStream(final @NonNull PdfArray bbox) {
         val stream = new PdfStream();
         stream.put(PdfName.Type, PdfName.XObject);
         stream.put(PdfName.FormType, new PdfNumber(1));
-        stream.put(PdfName.BBox, bbox(bnd));
+        stream.put(PdfName.BBox, bbox);
         return stream;
     }
 
-
-    private static @NonNull PdfArray bbox(final @NonNull Rectangle2D bnd) {
-        val bbox = new PdfArray();
-        bbox.add(new PdfNumber(bnd.getMinX()));
-        bbox.add(new PdfNumber(-bnd.getMinY()));
-        bbox.add(new PdfNumber(bnd.getMaxX()));
-        bbox.add(new PdfNumber(-bnd.getMaxY()));
-        return bbox;
-    }
 
 
 

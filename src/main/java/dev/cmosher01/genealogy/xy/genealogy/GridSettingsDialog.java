@@ -17,6 +17,7 @@
 
 package dev.cmosher01.genealogy.xy.genealogy;
 
+import dev.cmosher01.genealogy.xy.MenuView;
 import dev.cmosher01.geom.*;
 import dev.cmosher01.math.doubles.DoubleUtil;
 import lombok.*;
@@ -48,7 +49,7 @@ public class GridSettingsDialog {
         boolean ask = true;
 
         while (ask) {
-            val answer = showConfirmDialog(this.parent, display, "Grid Settings", OK_CANCEL_OPTION);
+            val answer = showConfirmDialog(this.parent, display, MenuView.CMD_GRID, OK_CANCEL_OPTION);
 
             ask = false;
             if (answer == OK_OPTION) {

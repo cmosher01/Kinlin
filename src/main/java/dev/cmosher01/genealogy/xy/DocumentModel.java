@@ -109,6 +109,15 @@ public class DocumentModel {
         return Path.of(name+"-"+timestamp()+this.filename.extensionWithDotOrEmpty());
     }
 
+    public @NonNull Path suggestPdfPath() {
+        if (!isOpen()) {
+            // should never happen
+            return Path.of(timestamp()+".pdf");
+        }
+        val name = removeTimestamp(this.filename.name());
+        return Path.of(name+".pdf");
+    }
+
     public boolean save() throws IOException {
         boolean ok = false;
         if (isFileReadOnly()) {
