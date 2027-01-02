@@ -223,4 +223,8 @@ public class Indi {
         }
         return Optional.empty();
     }
+
+    public @NonNull TreeNode<@NonNull GedcomLine> node() {
+        return this.id.node();
+    }
 }

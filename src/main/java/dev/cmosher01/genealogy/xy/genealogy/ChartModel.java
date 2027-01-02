@@ -43,13 +43,15 @@ public class ChartModel {
 
     private final @NonNull ModificationTracker modtrack = new ModificationTracker();
     private final @NonNull Grid grid = new Grid();
+    private final @NonNull PageModel modelPage;
 
 
-    public ChartModel(final @NonNull List<@NonNull Indi> indis, final @NonNull List<@NonNull Fami> famis, final @NonNull Optional<GedcomTree> tree) {
+    public ChartModel(final @NonNull List<@NonNull Indi> indis, final @NonNull List<@NonNull Fami> famis, final @NonNull Optional<GedcomTree> tree, final @NonNull PageModel modelPage) {
         this.indis = indis;
         this.famis = famis;
         this.tree = tree;
         this.selection = new IndiSelectionModel(indis);
+        this.modelPage = modelPage;
     }
 
 
@@ -72,6 +74,7 @@ public class ChartModel {
 
     public void updateBounds() {
         this.bounds = bounds(this.indis, this.famis);
+        this.modelPage.refresh(this.bounds);
     }
 
     private static @NonNull Rect bounds(final @NonNull List<@NonNull Indi> indis, final @NonNull List<@NonNull Fami> famis) {
@@ -197,5 +200,6 @@ public class ChartModel {
 
     public void pageSetup(final @NonNull FrameView viewFrame, final @NonNull PageModel modelPage) {
         new PageSetupDialog(viewFrame, modelPage).dialog();
+        modelPage.refresh(bounds());
     }
 }

@@ -3,13 +3,23 @@
 
 ---
 
-Copyright © 1990-2026, Christopher Alan Mosher, New York, NY, USA, <cmosher01@gmail.com>.
+Copyright © 1989-2027, Christopher Alan Mosher, New York, NY, USA, <cmosher01@gmail.com>.
 
-I started developing my drop-line chart style genealogy algorithms starting in 1990
-for my first genealogy software product, Genealogy Research Organizer.
+I first became interested in using computers to visually display family tree
+charts around 1983, when I was in high school, and personal computers were just
+starting to become popular. This was before Macs came on the market, but the "mouse"
+had already been in limited use even that early. I imagined using a mouse to
+scroll around within a huge drop-line chart displayed graphically on the screen.
 
-That progressed over the years. I also make other versions, with Dojo, and
-pure Javascript, and other GEDCOM processing utilities.
+Shortly after graduating *cum laude* from Syracuse University with a bachelor's degree
+in Computer Science, around 1989, I began serious development on graphical algorithms
+for genealogy. I worked onm the Mac platform, and wrote code in the C++ language
+(which wasn't even standardized yet), using Symantec THINK C. I eventually ported the
+C++ code to Windows, in Microsoft Visual C++. I named my program "Genealogy Research
+Organizer" (GRO), which I released to the public as open-source, free (GPL) software.
+
+Development progressed over the years. I also made other versions of genealogy related software,
+with Dojo, and pure Javascript, and wrote many other GEDCOM processing utilities, all GPL licensed.
 
 I later converted the algorithms to Java, and developed Gedcom-XY-Editor, which
 concentrates only on the drop line chart.
@@ -40,12 +50,13 @@ Various historical versions of my design and programming of the algorithms:
 - https://github.com/cmosher01/Ftm-Web-View/blob/latest/src/main/java/nu/mine/mosher/genealogy/xy/Indi.java
 - https://github.com/cmosher01/Ftm-Web-View/blob/latest/src/main/java/nu/mine/mosher/genealogy/xy/Fami.java
 
-Here, I want to take the graphical handling algorithms (currently in Gedcom-XY-Editor, and
-Ftm-Web-View) and make a new high-speed version of Gedcom-XY-Editor.
+This project is KinLin ("Kinship Lineage"), where I want to take the graphical handling algorithms (currently in
+Gedcom-XY-Editor, Ftm-Web-View, etc.) and make a new high-speed version of Gedcom-XY-Editor.
 
 Gedcom-XY-Editor uses JavaFX for its graphics, which slows to a crawl for large
 family trees because it recalculates everything during panning, zooming, and
-dragging people around.
+dragging people around. Even with only a few thousand people in a tree, dragging
+a person around on the chart was annoyingly slow and jumpy.
 
 The architecture will more rigorously follow the Model-View-Controller
 pattern. The program will use Swing, and only recalculate what's needed. I want to separate

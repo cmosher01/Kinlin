@@ -54,6 +54,7 @@ public class MenuController {
         view.setCenter(controllerChart::center);
         view.setJump(controllerChart::jump);
         view.setReset(controllerChart::reset);
+        view.setShowPageBreaks(controllerChart::toggleShowPageBreaks);
 
         view.setHelp(controllerCommand::help);
         view.setAbout(controllerCommand::about);

@@ -18,17 +18,26 @@
 package dev.cmosher01.genealogy.xy;
 
 import lombok.*;
+import org.jspecify.annotations.Nullable;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 
 public class ActiveMenu extends AbstractAction {
-    private @NonNull JMenuItem menu;
-    private @NonNull Runnable lambda;
+    private JMenuItem menu;
+    private Runnable lambda;
 
-    public static @NonNull ActiveMenu create(final @NonNull String name, final KeyStroke accel) {
+    public static @NonNull ActiveMenu create(final @NonNull String name, final @Nullable KeyStroke accel) {
         val o = new ActiveMenu(name);
         o.menu = new JMenuItem(o);
+        o.menu.setAccelerator(accel);
+        return o;
+    }
+
+    public static @NonNull ActiveMenu create(final @NonNull String name, final @Nullable KeyStroke accel, final @NonNull JMenuItem item) {
+        val o = new ActiveMenu(name);
+        item.setAction(o);
+        o.menu = item;
         o.menu.setAccelerator(accel);
         return o;
     }

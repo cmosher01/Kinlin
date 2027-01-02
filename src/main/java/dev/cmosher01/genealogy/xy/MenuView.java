@@ -67,8 +67,8 @@ public class MenuView extends JMenuBar {
     private static final @NonNull String CMD_CENTER = "Center"; // domain-specific
     private static final @NonNull String CMD_JUMP = "Jump"; // domain-specific
     private static final @NonNull String CMD_RESET = "Reset"; // domain-specific
+    private static final @NonNull String CMD_PAGE_BREAKS = "Show Page Breaks";
     // TODO Show/Hide lines of off-screen people
-    // TODO Show/Hide page breaks
 
     private static final @NonNull String MENU_HELP = "Help";
     private static final @NonNull String CMD_HELP = "Help";
@@ -79,6 +79,7 @@ public class MenuView extends JMenuBar {
 
 
     private final @NonNull DocumentModel modelDocument;
+    private final @NonNull PageModel modelPage;
 
     private final @NonNull ActiveMenu actNew = ActiveMenu.create(CMD_NEW, ACCEL_NEW);
     private final @NonNull ActiveMenu actOpen = ActiveMenu.create(CMD_OPEN, ACCEL_OPEN);
@@ -109,6 +110,7 @@ public class MenuView extends JMenuBar {
     private final @NonNull ActiveMenu actCenter = ActiveMenu.create(CMD_CENTER, ACCEL_CENTER);
     private final @NonNull ActiveMenu actJump = ActiveMenu.create(CMD_JUMP, ACCEL_JUMP);
     private final @NonNull ActiveMenu actReset = ActiveMenu.create(CMD_RESET, ACCEL_RESET);
+    private final @NonNull ActiveMenu actShowPageBreaks;
 
     private final @NonNull ActiveMenu actHelp = ActiveMenu.create(CMD_HELP, ACCEL_HELP);
     private final @NonNull ActiveMenu actAbout = ActiveMenu.create(CMD_ABOUT, ACCEL_ABOUT);
@@ -117,8 +119,12 @@ public class MenuView extends JMenuBar {
 
 
 
-    public MenuView(final @NonNull DocumentModel modelDocument) {
+    public MenuView(final @NonNull DocumentModel modelDocument, final @NonNull PageModel modelPage) {
         this.modelDocument = modelDocument;
+        this.modelPage = modelPage;
+
+        this.actShowPageBreaks = ActiveMenu.create(CMD_PAGE_BREAKS, ACCEL_PAGE_BREAKS,
+            new JCheckBoxMenuItem(CMD_PAGE_BREAKS, this.modelPage.isShowPageBreaksOnScreen()));
 
         val menuFile = new JMenu(MENU_FILE);
 //        menuFile.add(this.actNew.menu());
@@ -164,6 +170,8 @@ public class MenuView extends JMenuBar {
         menuView.add(this.actCenter.menu());
         menuView.add(this.actJump.menu());
         menuView.add(this.actReset.menu());
+        menuEdit.addSeparator();
+        menuEdit.add(this.actShowPageBreaks.menu());
         add(menuView);
 
         val menuHelp = new JMenu(MENU_HELP);
@@ -181,9 +189,9 @@ public class MenuView extends JMenuBar {
         this.actOpen.setEnabled(!this.modelDocument.isOpen());
         this.actClose.setEnabled(this.modelDocument.isOpen());
         this.actSave.setEnabled(this.modelDocument.isOpen());
-        this.actSaveAs.setEnabled(this.modelDocument.isOpen());
-        this.actExportMod.setEnabled(this.modelDocument.isOpen());
-        this.actExportAll.setEnabled(this.modelDocument.isOpen());
+        this.actSaveAs.setEnabled(this.modelDocument.isOpen() && this.modelDocument.isFileReadOnly());
+        this.actExportMod.setEnabled(this.modelDocument.isOpen() && this.modelDocument.isFileReadOnly());
+        this.actExportAll.setEnabled(this.modelDocument.isOpen() && this.modelDocument.isFileReadOnly());
         this.actPageSetup.setEnabled(this.modelDocument.isOpen());
         this.actPrint.setEnabled(this.modelDocument.isOpen());
 
@@ -286,6 +294,9 @@ public class MenuView extends JMenuBar {
     }
     public void setReset(final @NonNull Runnable lambda) {
         this.actReset.setAction(lambda);
+    }
+    public void setShowPageBreaks(final @NonNull Runnable lambda) {
+        this.actShowPageBreaks.setAction(lambda);
     }
 
     public void setHelp(final @NonNull Runnable lambda) {

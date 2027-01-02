@@ -17,7 +17,7 @@
 
 package dev.cmosher01.genealogy.xy.genealogy;
 
-import dev.cmosher01.genealogy.xy.MovablePoint;
+import dev.cmosher01.genealogy.xy.*;
 import lombok.*;
 import org.jspecify.annotations.Nullable;
 import org.sqlite.SQLiteConfig;
@@ -40,7 +40,7 @@ public final class IoFtm {
 
 
 
-    public static @NonNull ChartModel read(final @NonNull Path path) throws SQLException, IOException {
+    public static @NonNull ChartModel read(final @NonNull Path path, final @NonNull PageModel modelPage) throws SQLException, IOException {
         final List<Indi> indis;
         final List<Fami> famis;
         val config = new SQLiteConfig();
@@ -53,7 +53,7 @@ public final class IoFtm {
 
         new Layout(indis, famis).clean();
 
-        return new ChartModel(indis, famis, Optional.empty());
+        return new ChartModel(indis, famis, Optional.empty(), modelPage);
     }
 
     private static @NonNull List<Indi> buildIndis(final @NonNull Connection conn, final @NonNull Map<@NonNull String, @NonNull Indi> mapIdToIndi) throws SQLException, IOException {

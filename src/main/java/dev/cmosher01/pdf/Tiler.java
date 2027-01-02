@@ -52,7 +52,6 @@ public class Tiler {
         val wVis = this.modelPage.getWVis();
         val hVis = this.modelPage.getHVis();
 
-
         if (1000D <= (double)nr*(double)nc) {
             System.err.printf("Trying to generate %d (1000+) pages. Aborting", nr*nc);
             // todo warn user? prevent? print subset?

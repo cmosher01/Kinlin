@@ -71,10 +71,16 @@ public class GridSettingsDialog {
     }
 
     private void setGrid(final @NonNull JTextComponent txGrid, final @NonNull JTextComponent txOffset) throws NumberFormatException {
-        val k = Math.clamp(Integer.parseInt(txGrid.getText().strip()), Grids.MIN_GRID.k().intValue(), Grids.MAX_GRID.k().intValue());
-        val d = Integer.parseInt(txOffset.getText().strip()) % k;
+        val value = Integer.parseInt(txGrid.getText().strip());
+        if (value == 1) {
+            this.grid.setActive(false);
+            this.grid.setX(Quantizer.IDENTITY);
+        } else {
+            val k = Math.clamp(value, Grids.MIN_GRID.k().intValue(), Grids.MAX_GRID.k().intValue());
+            val d = Integer.parseInt(txOffset.getText().strip()) % k;
 
-        this.grid.setX(new Quantizer(new ScaleFactor(DoubleUtil.fp(k)), new MoveTerm(DoubleUtil.fp(d))));
+            this.grid.setX(new Quantizer(new ScaleFactor(DoubleUtil.fp(k)), new MoveTerm(DoubleUtil.fp(d))));
+        }
         this.grid.setY(this.grid.getX());
     }
 

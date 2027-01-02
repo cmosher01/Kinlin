@@ -78,6 +78,7 @@ public final class MenuAccelerators {
     public static final KeyStroke ACCEL_CENTER = getKeyStroke(VK_PERIOD, CMD);
     public static final KeyStroke ACCEL_JUMP = getKeyStroke(VK_J, CMD);
     public static final KeyStroke ACCEL_RESET = getKeyStroke(VK_R, CMD);
+    public static final KeyStroke ACCEL_PAGE_BREAKS = getKeyStroke(VK_8, CMD);
 
     public static final KeyStroke ACCEL_HELP = getKeyStroke(VK_SLASH, SHIFT_CMD);
     public static final KeyStroke ACCEL_ABOUT = NO_ACCEL;

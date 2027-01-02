@@ -36,7 +36,17 @@ public class PageModel {
     @Setter @Getter private float v = 12F; // overlap for each dimension
     @Setter @Getter private boolean showMarks = true;
 
+    @Setter @Getter private boolean showPageBreaksOnScreen = true;
+
+
+
     // calculated values (set by refresh() method)
+    @Getter private Double lArt;
+    @Getter private Double tArt; // inverted Y scale (yPDF = -yJAVA)
+    @Getter private Double rArt;
+    @Getter private Double bArt; // inverted Y scale
+    @Getter private Double wArt;
+    @Getter private Double hArt;
     @Getter private PdfArray bbox;
     @Getter private PageSize paper;
     @Getter private Double wUse;
@@ -46,7 +56,7 @@ public class PageModel {
     @Getter private int cc;
     @Getter private int cr;
     @Getter private Double dxBas;
-    @Getter private Double dyBas;
+    @Getter private Double dyBas; // inverted Y scale
 
 
     public void refresh(final @NonNull Rect boundsChart) {
@@ -64,18 +74,22 @@ public class PageModel {
 
         // negate Y value to convert Java coordinates (origin at top left)
         // to PDF coordinates (origin at bottom left)
-        final Double lArt =  boundsChart.xMin();
-        final Double tArt = -boundsChart.yMin();
-        final Double rArt =  boundsChart.xMax();
-        final Double bArt = -boundsChart.yMax();
+        this.lArt =  boundsChart.xMin();
+        this.tArt = -boundsChart.yMin(); // inverted Y scale
+        this.rArt =  boundsChart.xMax();
+        this.bArt = -boundsChart.yMax(); // inverted Y scale
+
         if (!Double.isFinite(lArt) || !Double.isFinite(tArt) || !Double.isFinite(rArt) || !Double.isFinite(bArt) ||
             rArt <= lArt || tArt <= bArt) {
             throw new IllegalArgumentException("Invalid artwork bounding box");
         }
         this.bbox = box(lArt, tArt, rArt, bArt);
 
-        final Double wScl = this.scale * (rArt - lArt);
-        final Double hScl = this.scale * (tArt - bArt);
+        this.wArt = rArt - lArt;
+        this.hArt = tArt - bArt;
+
+        final Double wScl = this.scale * wArt;
+        final Double hScl = this.scale * hArt;
 
         if (wScl <= 0D || hScl <= 0D) {
             // no visible graphics
@@ -110,7 +124,7 @@ public class PageModel {
         final Double dyCtr = (this.cr*this.hVis + this.v - hScl) / 2D;
 
         this.dxBas = this.m + dxCtr - this.scale*lArt;
-        this.dyBas = this.m + dyCtr - this.scale*bArt;
+        this.dyBas = this.m + dyCtr - this.scale*bArt; // inverted Y scale
     }
 
     private static @NonNull PdfArray box(final @NonNull Double l, final @NonNull Double t, final @NonNull Double r, final @NonNull Double b) {

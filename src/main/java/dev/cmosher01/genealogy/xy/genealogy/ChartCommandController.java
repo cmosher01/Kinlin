@@ -17,17 +17,18 @@
 
 package dev.cmosher01.genealogy.xy.genealogy;
 
-import com.itextpdf.kernel.geom.PageSize;
-import com.itextpdf.kernel.pdf.*;
 import dev.cmosher01.genealogy.xy.*;
 import dev.cmosher01.geom.*;
 import dev.cmosher01.pdf.FontPalette;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
+import nu.mine.mosher.collection.TreeNode;
+import nu.mine.mosher.gedcom.*;
 
 import javax.swing.*;
 import java.awt.geom.Point2D;
-import java.io.IOException;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.*;
 
@@ -82,6 +83,11 @@ public class ChartCommandController {
         this.zp.setZoom(f);
 
         center();
+    }
+
+    public void toggleShowPageBreaks() {
+        this.modelPage.setShowPageBreaksOnScreen(!this.modelPage.isShowPageBreaksOnScreen());
+        this.viewMain.repaint();
     }
 
 
@@ -214,6 +220,7 @@ public class ChartCommandController {
 
     public void pageSetup() {
         this.model.getModel().get().pageSetup(this.viewFrame, this.modelPage);
+        this.viewMain.repaint();
     }
 
     public void exportPdf() {
@@ -232,12 +239,82 @@ public class ChartCommandController {
     }
 
     public void exportMod() {
-        // TODO
+        exportSkel(false);
     }
 
     public void exportAll() {
-        // TODO
+        exportSkel(true);
     }
+
+    public void exportSkel(final boolean all) {
+        if (!this.model.isFileReadOnly()) {
+            // should never happen
+            return;
+        }
+        val title = all ? MenuView.CMD_EXPORT_ALL : MenuView.CMD_EXPORT_MOD;
+
+        val optPath = this.viewFrame.dialogs().saveAsFileDialog(Optional.of(this.model.suggestSkeletonPath()), title);
+        if (optPath.isPresent()) {
+            try {
+                exportSkel(all, optPath.get());
+            } catch (final Exception e) {
+                log.error("Error trying to export skeleton file.", e);
+                // todo notify user
+            }
+        }
+    }
+
+    public void exportSkel(final boolean all, final @NonNull Path path) throws IOException {
+        val tree = this.model.model().getTree().get();
+        tree.timestamp();
+
+        try (val out = new PrintWriter(new BufferedWriter(new OutputStreamWriter(new FileOutputStream(path.toFile()), StandardCharsets.UTF_8)))) {
+            out.println("0 HEAD");
+            out.println("1 CHAR UTF-8");
+            out.println("1 GEDC");
+            out.println("2 VERS 5.5.1");
+            out.println("2 FORM LINEAGE-LINKED");
+            out.println("1 SOUR _XY EDITOR");
+
+            for (val i : this.model.model().indis()) {
+                if (all || i.isModified()) {
+                    i.saveXyToTree();
+                    extractSkeleton(i.node(), out);
+                }
+            }
+
+            out.println("0 TRLR");
+
+            if (out.checkError()) {
+                log.error("ERROR exporting skeleton file, file={}", path);
+            }
+        }
+    }
+
+    // TODO allow user-specified ID-type tag?
+    private static final Set<String> SKELETON_TAGS = Set.of("NAME", "SEX", "REFN", "RIN", "_XY", "BIRT", "DEAT");
+
+    private static void extractSkeleton(final @NonNull TreeNode<@NonNull GedcomLine> indi, final @NonNull PrintWriter out) {
+        out.println(indi);
+        for (final TreeNode<GedcomLine> c : indi) {
+            if (SKELETON_TAGS.contains(c.getObject().getTagString())) {
+                out.println(c);
+                for (final TreeNode<GedcomLine> c2 : c) {
+                    if (c2.getObject().getTag().equals(GedcomTag.DATE)) {
+                        out.println(c2);
+                    }
+                }
+            }
+        }
+    }
+
+
+
+
+
+
+
+
 
     public void gridSettings() {
         this.model.getModel().get().gridSettings(this.viewFrame);

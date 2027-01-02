@@ -26,6 +26,7 @@ import nu.mine.mosher.gedcom.exception.InvalidLevel;
 
 import java.awt.geom.Rectangle2D;
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.sql.SQLException;
 import java.time.*;
@@ -39,14 +40,12 @@ public class DocumentModel {
     private @NonNull Optional<ChartModel> model = Optional.empty();
 
     private final @NonNull FontModel modelFont;
+    private final @NonNull PageModel modelPage;
 
     private @NonNull Optional<Path> file = Optional.empty();
     private @NonNull FileName filename = FileName.of("");
     private boolean dirty ;
 
-    // TODO allow user to (optionally) select a PAGE SIZE and MARGIN SIZE
-    // show the page breaks in the view
-    // use the page breaks to split the chart into pages for PDF export
 
 
     public boolean isPresent() {
@@ -70,9 +69,9 @@ public class DocumentModel {
         this.filename = FileName.of(file.getFileName().toString());
 
         if (isFtm()) {
-            this.model = Optional.of(IoFtm.read(file));
+            this.model = Optional.of(IoFtm.read(file, this.modelPage));
         } else {
-            this.model = Optional.of(IoGedcom.read(file));
+            this.model = Optional.of(IoGedcom.read(file, this.modelPage));
         }
         if (this.model.isPresent()) {
             this.model.get().calcGrid();
@@ -118,6 +117,15 @@ public class DocumentModel {
         return Path.of(name+".pdf");
     }
 
+    public @NonNull Path suggestSkeletonPath() {
+        if (!isOpen()) {
+            // should never happen
+            return Path.of(timestamp()+".skel.ged");
+        }
+        val name = removeTimestamp(this.filename.name());
+        return Path.of(name+".skel.ged");
+    }
+
     public boolean save() throws IOException {
         boolean ok = false;
         if (isFileReadOnly()) {
@@ -137,6 +145,7 @@ public class DocumentModel {
         this.dirty = false;
         this.model.get().flip();
     }
+
 
     public boolean isFileReadOnly() {
         return isGedcom();

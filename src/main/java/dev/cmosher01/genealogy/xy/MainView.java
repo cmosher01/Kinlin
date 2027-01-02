@@ -36,9 +36,11 @@ public final class MainView extends Canvas {
     private final @NonNull DocumentView viewChart;
     private final @NonNull DragSelectionView viewDragSelection;
     private final @NonNull AxesView viewAxes;
+    private final @NonNull PageView viewPage;
 
 
-    public MainView(final @NonNull ZoomPanModel modelZoomPan, final @NonNull ZoomPanView viewZoomPan, final @NonNull DocumentModel modelDocument, final @NonNull DocumentView viewChart, final @NonNull DragSelectionView viewDragSelection, final @NonNull AxesView viewAxes) {
+
+    public MainView(final @NonNull ZoomPanModel modelZoomPan, final @NonNull ZoomPanView viewZoomPan, final @NonNull DocumentModel modelDocument, final @NonNull DocumentView viewChart, final @NonNull DragSelectionView viewDragSelection, final @NonNull AxesView viewAxes, @NonNull PageView viewPage) {
         super(BACKGROUND_COLOR);
         this.modelZoomPan = modelZoomPan;
         this.viewZoomPan = viewZoomPan;
@@ -46,6 +48,7 @@ public final class MainView extends Canvas {
         this.viewChart = viewChart;
         this.viewDragSelection = viewDragSelection;
         this.viewAxes = viewAxes;
+        this.viewPage = viewPage;
     }
 
 
@@ -57,6 +60,7 @@ public final class MainView extends Canvas {
             this.viewChart.paintBackground(g, viewportClip());
 //            this.viewAxes.paint(g, super.getWidth(), super.getHeight());
             this.viewChart.paint(g, clip());
+            this.viewPage.paint(g);
             this.viewDragSelection.paint(g, this.modelZoomPan);
         }
     }

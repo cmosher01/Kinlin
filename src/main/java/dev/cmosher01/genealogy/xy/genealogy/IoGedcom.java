@@ -18,7 +18,6 @@
 package dev.cmosher01.genealogy.xy.genealogy;
 
 import dev.cmosher01.genealogy.xy.*;
-import dev.cmosher01.geom.Grid;
 import lombok.*;
 import nu.mine.mosher.collection.TreeNode;
 import nu.mine.mosher.gedcom.*;
@@ -38,7 +37,7 @@ public final class IoGedcom {
 
 
 
-    public static @NonNull ChartModel read(final @NonNull Path path) throws IOException, InvalidLevel {
+    public static @NonNull ChartModel read(final @NonNull Path path, final @NonNull PageModel modelPage) throws IOException, InvalidLevel {
         val tree = readTree(path);
 
         val mapIdToIndi = new HashMap<String, Indi>();
@@ -48,7 +47,7 @@ public final class IoGedcom {
 
         new Layout(indis, famis).clean();
 
-        return new ChartModel(indis, famis, Optional.of(tree));
+        return new ChartModel(indis, famis, Optional.of(tree), modelPage);
     }
 
 
