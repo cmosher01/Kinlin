@@ -20,33 +20,49 @@ package dev.cmosher01.genealogy.xy.genealogy;
 import lombok.NonNull;
 import nu.mine.mosher.collection.TreeNode;
 import nu.mine.mosher.gedcom.GedcomLine;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
 public class IndividualId {
-    private final TreeNode<GedcomLine> node;
-    private final String pkid;
+    private final @Nullable TreeNode<GedcomLine> node;
+
+    private final @NonNull String pkidPerson;
+    private @NonNull String pkidFact;
 
 
 
     public IndividualId(final @NonNull TreeNode<GedcomLine> node) {
-        this.pkid = null;
+        this.pkidPerson = "";
+        this.pkidFact = "";
         this.node = node;
     }
 
-    public IndividualId(final @NonNull String pkid) {
-        this.pkid = pkid;
+    public IndividualId(final @NonNull String pkidPerson, final @Nullable String pkidFact) {
+        this.pkidPerson = pkidPerson.strip();
+        if (this.pkidPerson.isBlank()) {
+            throw new IllegalStateException("SQLite ID cannot be blank string.");
+        }
+        this.pkidFact = Objects.isNull(pkidFact) ? "" : pkidFact.strip();
         this.node = null;
     }
 
 
 
     public boolean isFtm() {
-        return Objects.nonNull(this.pkid);
+        return !pkidPerson().isBlank();
     }
 
-    public @NonNull String pkid() {
-        return Objects.requireNonNull(this.pkid);
+    public @NonNull String pkidPerson() {
+        return Objects.requireNonNull(this.pkidPerson);
+    }
+
+    public boolean hasFact() {
+        return !pkidFact().isBlank();
+    }
+
+    public @NonNull String pkidFact() {
+        return Objects.requireNonNull(this.pkidFact);
     }
 
     public @NonNull TreeNode<GedcomLine> node() {
@@ -56,6 +72,10 @@ public class IndividualId {
 
 
     public @NonNull String key() {
-        return isFtm() ? Objects.requireNonNull(this.pkid) : Objects.requireNonNull(node).getObject().getID();
+        return isFtm() ? Objects.requireNonNull(this.pkidPerson) : Objects.requireNonNull(node).getObject().getID();
+    }
+
+    public void setFact(final @NonNull String pkidFact) {
+        this.pkidFact = pkidFact.strip();
     }
 }

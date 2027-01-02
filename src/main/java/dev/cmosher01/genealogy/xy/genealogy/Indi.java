@@ -21,14 +21,16 @@ import dev.cmosher01.genealogy.xy.*;
 import dev.cmosher01.geom.*;
 import dev.cmosher01.geom.Point;
 import lombok.*;
+import lombok.extern.slf4j.Slf4j;
 import nu.mine.mosher.collection.TreeNode;
 import nu.mine.mosher.gedcom.GedcomLine;
 
-import java.awt.*;
 import java.awt.geom.*;
+import java.sql.*;
 import java.util.*;
 import java.util.List;
 
+@Slf4j
 @RequiredArgsConstructor
 public class Indi {
     private final @NonNull IndividualId id;
@@ -184,6 +186,59 @@ public class Indi {
             this.id.node().addChild(newNode);
         }
     }
+
+
+
+    public void saveXyToFtm(final Connection conn, final long pkidFactTypeXy) throws SQLException {
+        val syncVersion = IoFtm.readSyncVersion(conn);
+        val xy = XyValue.convertToXY(this.pt.get());
+        val idPerson = Long.parseLong(this.id.pkidPerson());
+        if (!this.id.hasFact()) {
+            log.debug("INSERT INTO Fact(LinkID, LinkTableID, FactTypeID, Preferred, Text, SyncVersion) VALUES ({},{},{},{},'{}',{})",
+                idPerson, 5L, pkidFactTypeXy, 1L, xy, syncVersion) ;
+            val sql = "INSERT INTO Fact(LinkID, LinkTableID, FactTypeID, Preferred, Text, SyncVersion) VALUES (?,?,?,?,?,?)";
+            try (val insert = conn.prepareStatement(sql)) {
+                insert.setLong(1, idPerson);
+                insert.setLong(2, 5L);
+                insert.setLong(3, pkidFactTypeXy);
+                insert.setLong(4, 1L);
+                insert.setString(5, xy);
+                insert.setLong(6, syncVersion);
+                insert.executeUpdate();
+
+                val generatedKeys = insert.getGeneratedKeys();
+                if (!generatedKeys.next()) {
+                    throw new SQLException("Fact row inserted, but could not get its ID; aborting.");
+                }
+                this.id.setFact(generatedKeys.getString(1));
+                if (generatedKeys.next()) {
+                    log.warn("Database returned multiple IDs when we only expected one.");
+                }
+            }
+        } else {
+            val idFact = Long.parseLong(this.id.pkidFact());
+            log.debug("UPDATE Fact SET Text = '{}', SyncVersion = {} WHERE ID = {}",
+                xy, syncVersion, idFact);
+            val sql = "UPDATE Fact SET Text = ?, SyncVersion = ? WHERE ID = ?";
+            try (val update = conn.prepareStatement(sql)) {
+                update.setString(1, xy);
+                update.setLong(2, syncVersion);
+                update.setLong(3, idFact);
+                update.executeUpdate();
+                log.debug("updated {} Fact row(s)", update.getUpdateCount());
+            }
+        }
+        log.debug("UPDATE Person SET SyncVersion = {} WHERE ID = {}",
+            syncVersion, idPerson);
+        val sql = "UPDATE Person SET SyncVersion = ? WHERE ID = ?";
+        try (val update = conn.prepareStatement(sql)) {
+            update.setLong(1, syncVersion);
+            update.setLong(2, idPerson);
+            update.executeUpdate();
+            log.debug("updated {} Person row(s)", update.getUpdateCount());
+        }
+    }
+
 
 
 

@@ -135,7 +135,8 @@ public class DocumentModel {
             Gedcom.writeFile(tree, new BufferedOutputStream(new FileOutputStream(this.file.get().toFile())));
             ok = true;
         } else {
-            IoFtm.save(this.file.get());
+            IoFtm.save(this.model(), this.file.get());
+            ok = true;
         }
         // TODO on error, save exception as "last error", with getter
         return ok; // true = no error; false = error (assume not saved)
